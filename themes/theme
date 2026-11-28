@@ -134,6 +134,9 @@ def resolve(tid, raw):
     put(syn, "line_nr", mix(fg, bg, 0.65))
     put(syn, "guide_active", p["color8"])
     put(syn, "special", p["color11"])  # second warm color (Zed: renamed files, cursors)
+    # Zed: window frame (title bar, panels, status bar) and tab bar, darker than the editor
+    put(syn, "zed_frame", p["inset"])
+    put(syn, "zed_surface", p["zed_frame"])
     # pre-blended backgrounds (nvim has no alpha channel)
     put(syn, "visual", over(acc, bg, 0.24))
     put(syn, "search", over(p["warning"], bg, 0.25))
@@ -210,7 +213,16 @@ def current_id():
     return RENAMED.get(tid, tid)
 
 
-def build(tid):
+def merged(raw, over):
+    """raw with a per-file table on top: plain keys replace, [x.ui]/[x.syntax] merge."""
+    out = dict(raw)
+    for k, v in over.items():
+        out[k] = {**raw.get(k, {}), **v} if isinstance(v, dict) else v
+    return out
+
+
+def render_all(tid):
+    """Palette + every rendered file, nothing written yet."""
     d, raw = load_theme(tid)
     p = resolve(tid, raw)
     # Path as is (link followed one level, no resolve()): it must match the
@@ -221,13 +233,21 @@ def build(tid):
     p["backgrounds"] = str(bgs) if bgs.is_dir() else ""
     vars_ = template_vars(p)
 
-    CURRENT.mkdir(exist_ok=True)
     rendered = {}
     for tpl in sorted(TEMPLATES.iterdir()):
         if tpl.is_file():
             own = d / tpl.name  # a theme can ship its own version of a file
             src = own if own.is_file() else tpl
-            rendered[tpl.name] = render(src.read_text(), vars_, src)
+            # a table named after the file ([zed] for zed.json) changes colors for that file only
+            over = raw.get(tpl.name.split(".")[0])
+            v = template_vars(resolve(tid, merged(raw, over))) if isinstance(over, dict) else vars_
+            rendered[tpl.name] = render(src.read_text(), v, src)
+    return p, rendered
+
+
+def build(tid):
+    p, rendered = render_all(tid)
+    CURRENT.mkdir(exist_ok=True)
     # everything is validated before writing: no half-applied theme
     for name, text in rendered.items():
         write_atomic(CURRENT / name, text)

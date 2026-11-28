@@ -64,6 +64,10 @@ A theme can also replace a whole template by shipping a file of the same name
 (e.g. `<id>/alacritty.toml`). Orange Black does this for Zed: `orange-black/zed.json` is the
 original Zed theme, unchanged.
 
+To change colors for one file only, add a table named after it: `[zed]` (plus `[zed.ui]`,
+`[zed.syntax]`) applies to `zed.json` alone, on top of the theme's own values. Rosé Pine uses
+it to give Zed a mauve palette taken from its bougainvillea wallpaper.
+
 In templates: `{{ key }}` → `#rrggbb`, `{{ key_strip }}` → `rrggbb`, `{{ key_rgb }}` → `r, g, b`,
 `{{ key_ansi }}` → `r;g;b`.
 An unknown key aborts the render before anything is written.
