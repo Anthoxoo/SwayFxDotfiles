@@ -1,81 +1,20 @@
-# Rosé Pine (main variant) — palette from rose-pine/rose-pine-theme
+# Rosé Pine, mauve variation: colors picked from the theme's bougainvillea wallpaper
+# (plum-lilac shade, petal pink, lavender, sage, duckling yellow). First made for Zed,
+# then applied to the whole theme.
 name = "Rosé Pine"
 
-accent = "#eb6f92"       # love
-background = "#191724"   # base
-foreground = "#e0def4"   # text
+accent = "#d27fa8"       # petal pink
+background = "#372a34"   # plum-lilac shade
+foreground = "#e0d7e0"   # pinkish white
 
-# Terminal colors as in Rosé Pine's own terminal ports
-color0 = "#26233a"   # overlay
-color1 = "#eb6f92"   # love
-color2 = "#31748f"   # pine
-color3 = "#f6c177"   # gold
-color4 = "#9ccfd8"   # foam
-color5 = "#c4a7e7"   # iris
-color6 = "#ebbcba"   # rose
-color7 = "#e0def4"   # text
-color8 = "#6e6a86"   # muted
-color9 = "#eb6f92"
-color10 = "#31748f"
-color11 = "#f6c177"
-color12 = "#9ccfd8"
-color13 = "#c4a7e7"
-color14 = "#ebbcba"
-color15 = "#e0def4"
-
-selection_background = "#403d52"  # highlight med
-
-[ui]
-surface = "#1f1d2e"    # surface
-row_hover = "#21202e"  # highlight low
-hover = "#26233a"      # overlay
-border = "#403d52"     # highlight med
-separator = "#524f67"  # highlight high
-subtle = "#908caa"     # subtle
-dim = "#908caa"
-muted = "#6e6a86"      # muted
-disabled = "#6e6a86"
-placeholder = "#6e6a86"
-urgent = "#eb6f92"
-warning = "#f6c177"
-success = "#9ccfd8"
-
-# Same roles as rose-pine/neovim
-[syntax]
-keyword = "#31748f"
-function = "#ebbcba"
-type = "#9ccfd8"
-string = "#f6c177"
-number = "#f6c177"
-regex = "#c4a7e7"
-escape = "#c4a7e7"
-attribute = "#c4a7e7"
-variable = "#e0def4"
-operator = "#908caa"
-punctuation = "#908caa"
-bracket = "#908caa"
-comment = "#6e6a86"
-line_nr = "#6e6a86"
-visual = "#403d52"
-special = "#eb6f92"
-zed_frame = "#191724"    # base, as in Rosé Pine's own Zed theme
-zed_surface = "#1f1d2e"  # surface
-
-# Zed only: a mauve take on Rosé Pine, colors from the bougainvillea wallpaper
-# (plum-lilac shade, petal pink for keywords, lavender, sage, duckling yellow)
-[zed]
-accent = "#d27fa8"
-background = "#372a34"
-foreground = "#e0d7e0"
-selection_background = "#63415a"
-color0 = "#4d3c4a"
-color1 = "#d68a99"
-color2 = "#8eb4a1"
-color3 = "#d9c6a1"
-color4 = "#b0b8d8"
-color5 = "#d1a9d1"
-color6 = "#95bbb8"
-color7 = "#e0d7e0"
+color0 = "#4d3c4a"   # black
+color1 = "#d68a99"   # red
+color2 = "#8eb4a1"   # green
+color3 = "#d9c6a1"   # yellow
+color4 = "#b0b8d8"   # blue
+color5 = "#d1a9d1"   # magenta
+color6 = "#95bbb8"   # cyan
+color7 = "#e0d7e0"   # white
 color8 = "#928191"
 color9 = "#d68a99"
 color10 = "#8eb4a1"
@@ -85,7 +24,9 @@ color13 = "#d1a9d1"
 color14 = "#95bbb8"
 color15 = "#e0d7e0"
 
-[zed.ui]
+selection_background = "#63415a"
+
+[ui]
 surface = "#41323e"
 row_hover = "#42333f"
 hover = "#4d3c4a"
@@ -100,7 +41,7 @@ urgent = "#d68a99"
 warning = "#d9c6a1"
 success = "#8eb4a1"
 
-[zed.syntax]
+[syntax]
 keyword = "#d695b5"
 function = "#c8b8db"
 type = "#97baae"
@@ -117,6 +58,7 @@ comment = "#928191"
 line_nr = "#928191"
 visual = "#63415a"
 special = "#d27fa8"
+# Zed: frame no darker than the editor (the darker default looked too heavy here)
 zed_frame = "#372a34"
 zed_surface = "#41323e"
 

@@ -65,8 +65,7 @@ A theme can also replace a whole template by shipping a file of the same name
 original Zed theme, unchanged.
 
 To change colors for one file only, add a table named after it: `[zed]` (plus `[zed.ui]`,
-`[zed.syntax]`) applies to `zed.json` alone, on top of the theme's own values. Rosé Pine uses
-it to give Zed a mauve palette taken from its bougainvillea wallpaper.
+`[zed.syntax]`) applies to `zed.json` alone, on top of the theme's own values.
 
 In templates: `{{ key }}` → `#rrggbb`, `{{ key_strip }}` → `rrggbb`, `{{ key_rgb }}` → `r, g, b`,
 `{{ key_ansi }}` → `r;g;b`.
