@@ -57,9 +57,10 @@ clean_dead_instances ""
     last=""
     while true; do
         clean_dead_instances "$last"
-        # Lighter Qt Quick, still 60 fps: one render thread for every window instead of one each
-        # (basic), and images dropped from RAM once they're on the GPU (transient)
-        QSG_RENDER_LOOP=basic QSG_TRANSIENT_IMAGES=1 quickshell >>/tmp/quickshell.log 2>&1 &
+        # Lighter Qt Quick, still 60 fps: one render thread for every window instead of one each.
+        # No QSG_TRANSIENT_IMAGES: it drops decoded images, so a window that gets recreated
+        # (screen change, unplugged monitor) shows icons as grey squares or nothing.
+        QSG_RENDER_LOOP=basic quickshell >>/tmp/quickshell.log 2>&1 &
         qpid=$!
         wait "$qpid"
         # Instance qui vient de s'arrêter : son journal est gardé jusqu'au prochain arrêt
