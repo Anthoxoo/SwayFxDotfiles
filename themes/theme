@@ -16,6 +16,7 @@ Templates: {{ key }} -> #rrggbb, {{ key_strip }} -> rrggbb, {{ key_rgb }} -> r, 
 {{ key_ansi }} -> r;g;b (truecolor escape codes)
 """
 
+import colorsys
 import json
 import os
 import re
@@ -174,6 +175,10 @@ def template_vars(p):
             out[k + "_strip"] = v[1:]
             out[k + "_rgb"] = ", ".join(str(c) for c in rgb(v))
             out[k + "_ansi"] = ";".join(str(c) for c in rgb(v))
+            h, l, sat = colorsys.rgb_to_hls(*(c / 255 for c in rgb(v)))
+            out[k + "_h"] = f"{round(h * 360)}"  # CSS hsl() parts (Obsidian's accent)
+            out[k + "_s"] = f"{round(sat * 100)}%"
+            out[k + "_l"] = f"{round(l * 100)}%"
     return out
 
 
@@ -285,10 +290,42 @@ def firefox_profiles():
                     yield prof
 
 
+# Obsidian: every vault listed by Obsidian (native or Flatpak) gets the snippet,
+# switched on once in its appearance.json
+def obsidian_vaults():
+    for conf in (Path.home() / ".config/obsidian/obsidian.json",
+                 Path.home() / ".var/app/md.obsidian.Obsidian/config/obsidian/obsidian.json"):
+        try:
+            vaults = json.loads(conf.read_text()).get("vaults", {}).values()
+        except (OSError, ValueError, AttributeError):
+            continue
+        for v in vaults:
+            d = Path(v.get("path", "")) / ".obsidian"
+            if d.is_dir():
+                yield d
+
+
+def install_obsidian(css):
+    for d in obsidian_vaults():
+        (d / "snippets").mkdir(exist_ok=True)
+        write_atomic(d / "snippets/theme.css", css)
+        app = d / "appearance.json"
+        try:
+            conf = json.loads(app.read_text()) if app.is_file() else {}
+        except ValueError:
+            continue  # unreadable: leave the user's settings alone
+        snippets = conf.setdefault("enabledCssSnippets", [])
+        if "theme" not in snippets:
+            snippets.append("theme")
+            write_atomic(app, json.dumps(conf, indent=2))
+
+
 def install():
     for name, dest in INSTALL.items():
         if (CURRENT / name).is_file() and dest.parent.is_dir():
             write_atomic(dest, (CURRENT / name).read_text())
+    if (CURRENT / "obsidian.css").is_file():
+        install_obsidian((CURRENT / "obsidian.css").read_text())
     for prof in firefox_profiles():
         for name, rel in FIREFOX.items():
             if (CURRENT / name).is_file():

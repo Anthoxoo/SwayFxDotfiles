@@ -45,6 +45,7 @@ running applications:
 | zsh         | `current/zsh.zsh` (prompt colors, `LS_COLORS`), sourced by `zsh/theme.zsh-theme` | re-read at the next prompt |
 | Neovim      | `current/palette.json` (`colors/theme.lua`) | SIGUSR1 → `:colorscheme theme`        |
 | Zed         | `~/.config/zed/themes/theme.json` (copy of `current/zed.json`), theme "Theme" in settings.json | Zed watches its themes directory |
+| Obsidian    | `.obsidian/snippets/theme.css` in every vault Obsidian knows (copy of `current/obsidian.css`), switched on in its `appearance.json` | Obsidian reloads snippets when they change |
 | btop        | `~/.config/btop/themes/theme.theme`, `color_theme = "theme"` | SIGUSR2 (re-reads btop.conf)          |
 | fuzzel      | `current/fuzzel.ini` (`include=` in fuzzel.ini) | on every launch                       |
 | ly, consoles | `current/vtrgb` (16-color console palette; accent in slot 11), applied by `console-theme.service` from `ly-setup.sh` | at the next boot |
