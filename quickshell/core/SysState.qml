@@ -616,6 +616,15 @@ Singleton {
         reloadAudioTimer.restart();
     }
 
+    function audioToggleAppMute(appId) {
+        // shown at once; the poll after the command confirms it
+        let copy = Object.assign({}, root.audioDetailState);
+        copy.apps = (copy.apps || []).map(a => a.id === appId ? Object.assign({}, a, { muted: !a.muted }) : a);
+        root.audioDetailState = copy;
+        root.runCmd("python3 " + root.scriptsDir + "/audio-ctl.py toggle-app-mute '" + appId + "'");
+        reloadAudioTimer.restart();
+    }
+
     function batterySetProfile(prof) {
         let copy = Object.assign({}, root.batteryDetailState);
         copy.profile = prof;

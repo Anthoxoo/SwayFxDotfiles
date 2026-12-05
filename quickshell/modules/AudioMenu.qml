@@ -389,16 +389,34 @@ PanelWindow {
 
                         RowLayout {
                             Layout.fillWidth: true
+                            spacing: 6
+
+                            // per-app mute: click the speaker
+                            Text {
+                                text: modelData.muted ? "󰝟" : "󰕾"
+                                color: modelData.muted ? Theme.accent : (appMuteMouse.containsMouse ? Theme.accent : Theme.muted)
+                                font.family: Theme.fontMain
+                                font.pixelSize: 13
+
+                                MouseArea {
+                                    id: appMuteMouse
+                                    anchors.fill: parent
+                                    anchors.margins: -4
+                                    hoverEnabled: true
+                                    cursorShape: Qt.PointingHandCursor
+                                    onPressed: Qt.callLater(() => SysState.audioToggleAppMute(modelData.id))
+                                }
+                            }
                             Text {
                                 text: modelData.name
-                                color: Theme.fg
+                                color: modelData.muted ? Theme.muted : Theme.fg
                                 font.family: Theme.fontMain
                                 font.pixelSize: 11
                                 elide: Text.ElideRight
                                 Layout.fillWidth: true
                             }
                             Text {
-                                text: modelData.vol + "%"
+                                text: modelData.muted ? "muted" : modelData.vol + "%"
                                 color: Theme.muted
                                 font.family: Theme.fontMain
                                 font.pixelSize: 10
@@ -415,7 +433,7 @@ PanelWindow {
                             Rectangle {
                                 width: Math.round((Math.min(100, modelData.vol || 0) / 100.0) * parent.width)
                                 height: parent.height
-                                color: Theme.accent
+                                color: modelData.muted ? Theme.disabled : Theme.accent
                                 radius: 0
                             }
 
