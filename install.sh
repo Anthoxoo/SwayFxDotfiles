@@ -21,7 +21,7 @@ sync() {  # sync <source> <destination dir> <backup subdir>
     rsync -a --itemize-changes "${dry[@]}" \
         --exclude __pycache__ --exclude 'themes/current/' \
         --backup --backup-dir="$backup/$3" \
-        "$1" "$2" | grep -vE '^(\.|cd)' || true
+        "$1" "$2" | { grep -vE '^(\.|cd)' || true; }  # a failed copy stops the install
 }
 
 # A config directory that is a symlink (e.g. into an old clone) would be written through
@@ -33,6 +33,7 @@ for c in "${configs[@]}"; do
     fi
 done
 
+[ ${#dry[@]} -eq 0 ] && mkdir -p "$HOME/.config"
 for c in "${configs[@]}"; do
     echo "== ~/.config/$c"
     sync "$repo/$c/" "$HOME/.config/$c/" ".config/$c"
