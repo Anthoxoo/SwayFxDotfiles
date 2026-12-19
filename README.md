@@ -38,8 +38,11 @@ paru -S swayfx quickshell swayidle alacritty xorg-xwayland \
     brightnessctl playerctl wlsunset grim swappy wl-clipboard libnotify jq curl rsync \
     python uv zsh neovim zed btop nautilus gvfs imagemagick \
     papirus-icon-theme adw-gtk-theme breeze ttf-jetbrains-mono-nerd noto-fonts python-gobject \
+    qt6-imageformats \
     sddm xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 ```
+
+`qt6-imageformats` lets Quickshell show the WebP wallpapers (Monochrome theme).
 
 Debian 13: SwayFX, Quickshell and Neovim are built from source (`/usr/local`), uv and Zed come
 from their install scripts, the rest from apt:

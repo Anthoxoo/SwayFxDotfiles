@@ -20,6 +20,11 @@ input type:pointer {
 #    natural_scroll enabled
 #}
 
+# ThinkPad E14 Gen 7 touchpad only (the T490 keeps tap-to-click off)
+input "1267:13102:ELAN06E9:00_04F3:332E_Touchpad" {
+    tap enabled
+}
+
 # OpenTabletDriver tablet (desktop) restricted to its monitor
 input "OpenTabletDriver Virtual Tablet" {
     map_to_output DP-1

@@ -16,10 +16,13 @@
 #   input "1386:884:Wacom_Intuos_S_Pad" map_to_output HDMI-A-1
 #   input "1386:884:Wacom_Intuos_S_Pen" map_to_output HDMI-A-1
 
-# One file for both machines: sway ignores outputs that aren't plugged in.
-# Laptop (T490, Debian)
-output eDP-1 position 0 0 resolution 1920x1080
+# One file for every machine: sway ignores outputs that aren't plugged in.
+# Laptops: no resolution on eDP-1, so each panel gets its native mode
+# (T490: 1920x1080, ThinkPad E14 Gen 7: 1920x1200)
+output eDP-1 position 0 0
+# External screen: HDMI-A-2 on the T490, HDMI-A-1 on the E14
 output HDMI-A-2 position 1920 0 resolution 1920x1080@60Hz
+output HDMI-A-1 position 1920 0
 # Desktop (CachyOS)
 output DP-1 position 0 0 resolution 1920x1080@165Hz
 
