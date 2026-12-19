@@ -24,6 +24,7 @@ ShellRoot {
     AudioMenu {}
     MediaMenu {}
     TailscaleMenu {}
+    TrayMenu {}
     BatteryMenu {}
     PowerMenu {}
     ThemeMenu {}

@@ -81,6 +81,10 @@ Singleton {
     property bool mediaMenuOpen: false
     property real mediaMenuX: -1           // center of the bar's media module (popup anchor), -1: right edge
     property bool tailscaleMenuOpen: false
+    property bool trayMenuOpen: false
+    property QtObject trayItem: null       // tray icon the menu belongs to (null once the app quits)
+    property real trayMenuX: 0             // center of that icon in the bar (popup anchor)
+    property var trayMenuScreen: null
     property bool dndMode: false
     property bool screenLocked: false
     property bool lockSecure: false          // vrai quand sway confirme le verrou (ext-session-lock)
@@ -1151,6 +1155,7 @@ Singleton {
         root.themeMenuOpen = false;
         root.mediaMenuOpen = false;
         root.tailscaleMenuOpen = false;
+        root.trayMenuOpen = false;
     }
 
     function launchApp(appId, execCmd, isTerm) {
