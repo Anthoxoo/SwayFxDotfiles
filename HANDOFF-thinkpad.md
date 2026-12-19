@@ -281,13 +281,12 @@ Avec LocalSend ou une clé USB. Rien de tout cela ne va dans le dépôt.
 
 - **Agenda :** `~/.config/quickshell/ical.conf`, puis `chmod 600`. Google Tasks n'est pas configuré sur
   le T490 : il n'y a rien d'autre à copier pour l'agenda.
-- **Documents**, dont le coffre Obsidian `~/Documents/Vault`. Copie le dossier entier : seul son
-  sous-dossier `vault/` est un dépôt git, et il a un commit et des notes pas encore poussés.
+- **Documents**, dont le coffre Obsidian `~/Documents/Vault`. Son sous-dossier
+  `vault/` est un dépôt git, mais pas les réglages d'Obsidian (`.obsidian/`) : copie le dossier entier.
 - **Images et musique.**
 - **brisage**, application fermée : `~/.config/dofus-brisage/` et `~/.local/share/dofus-brisage/` (prix
   et coefficients saisis à la main).
-- **Projets.** Tous les dépôts du T490 ont un remote et aucun commit en attente. Quatre ont des
-  fichiers non commités, que l'utilisateur doit regarder avant de quitter l'ancien PC.
+- **Projets :** rien à copier. L'utilisateur a poussé ce qu'il voulait garder ; clone-les depuis GitHub.
 
 ## 9. AirPods (si l'utilisateur les utilise ici)
 
