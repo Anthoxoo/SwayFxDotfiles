@@ -25,6 +25,9 @@ set $browser ~/.config/sway/scripts/launch-first.sh zen-browser zen firefox fire
 # File manager
 set $file-manager nautilus
 
+# Dofus
+bindsym $mod+Shift+n exec brisage --bandeau
+
 ### Key bindings
 #
 # Basics:
@@ -233,4 +236,3 @@ bindsym $mod+r mode "resize"
 # Quickshell Notifications (dismiss all / Do Not Disturb):
 #
     bindsym $mod+n exec ~/.config/quickshell/scripts/notif-ctl.sh clear-notifs
-    bindsym $mod+Shift+n exec ~/.config/quickshell/scripts/notif-ctl.sh toggle-dnd
