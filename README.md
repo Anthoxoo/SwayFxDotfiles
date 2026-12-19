@@ -3,10 +3,11 @@
 SwayFX desktop with a Quickshell shell (bar, launcher, menus, notifications, lock screen,
 OSDs, polkit agent, screenshot tool, color picker, Tailscale menu) and a global theme switcher that recolors everything at once, then lets you pick one of
 the theme's wallpapers (`Super+Shift+T`; `Super+Ctrl+W` for the wallpapers only).
-One config for both machines:
+One config for every machine:
 
 - **laptop**: ThinkPad T490, Debian 13
 - **desktop**: CachyOS
+- **second laptop**: ThinkPad, CachyOS (being set up, see `HANDOFF-thinkpad.md`)
 
 ## What's in here
 
@@ -36,7 +37,7 @@ paru -S swayfx quickshell swayidle alacritty xorg-xwayland \
     pipewire pipewire-pulse wireplumber bluez bluez-utils networkmanager upower power-profiles-daemon \
     brightnessctl playerctl wlsunset grim swappy wl-clipboard libnotify jq curl rsync \
     python uv zsh neovim zed btop nautilus gvfs imagemagick \
-    papirus-icon-theme adw-gtk-theme breeze ttf-jetbrains-mono-nerd noto-fonts \
+    papirus-icon-theme adw-gtk-theme breeze ttf-jetbrains-mono-nerd noto-fonts python-gobject \
     sddm xdg-desktop-portal-wlr xdg-desktop-portal-gtk
 ```
 
@@ -121,6 +122,6 @@ ex=(--exclude __pycache__ --exclude qmlcache --exclude ical.conf --exclude googl
 for d in quickshell sway themes alacritty fuzzel gtk-3.0 gtk-4.0 nvim; do
     rsync -a --delete "${ex[@]}" ~/.config/$d/ $d/
 done
-cp ~/.config/btop/btop.conf btop/; cp ~/.config/zed/settings.json zed/; cp ~/.zshrc .
+cp ~/.config/btop/btop.conf btop/; cp ~/.config/zed/{settings,keymap}.json zed/; cp ~/.zshrc .
 git status
 ```
