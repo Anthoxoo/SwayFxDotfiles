@@ -12,3 +12,6 @@ export LS_COLORS="di=38;2;{{ accent_ansi }}:ow=38;2;{{ accent_ansi }}:tw=38;2;{{
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 
 ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg={{ line_nr }}'
+
+# fzf (Tab menu, Ctrl+R)
+export FZF_DEFAULT_OPTS='--color=fg:{{ foreground }},bg:-1,hl:{{ accent }},fg+:{{ foreground }},bg+:{{ hover }},hl+:{{ accent }},prompt:{{ accent }},pointer:{{ accent }},marker:{{ accent }},spinner:{{ accent }},info:{{ muted }},header:{{ muted }},border:{{ border }}'

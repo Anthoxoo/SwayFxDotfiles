@@ -42,7 +42,7 @@ running applications:
 | sway        | `current/sway.conf` (included by `sway/config.d/theme`) | `swaymsg client.*` (no reload, which would restart Quickshell) |
 | GTK 3 / 4   | `current/gtk-3.0.css`, `gtk-4.0.css` (imported by `~/.config/gtk-*/gtk.css`) | gsettings: GTK theme, color-scheme, accent, icons |
 | alacritty   | `current/alacritty.toml` (`general.import`) | alacritty hot reload                  |
-| zsh         | `current/zsh.zsh` (prompt colors, `LS_COLORS`), sourced by `zsh/theme.zsh-theme` | re-read at the next prompt |
+| zsh         | `current/zsh.zsh` (prompt and fzf colors, `LS_COLORS`), sourced by `zsh/theme.zsh-theme` | re-read at the next prompt |
 | Neovim      | `current/palette.json` (`colors/theme.lua`) | SIGUSR1 → `:colorscheme theme`        |
 | Zed         | `~/.config/zed/themes/theme.json` (copy of `current/zed.json`), theme "Theme" in settings.json | Zed watches its themes directory |
 | Obsidian    | `.obsidian/snippets/theme.css` in every vault Obsidian knows (copy of `current/obsidian.css`), switched on in its `appearance.json` | Obsidian reloads snippets when they change |

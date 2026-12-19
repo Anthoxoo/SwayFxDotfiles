@@ -72,6 +72,14 @@ oh-my-zsh (keeps the repo's `.zshrc`):
 sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --unattended --keep-zshrc
 ```
 
+Completion (optional, `.zshrc` skips what is missing): `fzf`, `zsh-autosuggestions` and
+`zsh-syntax-highlighting` from the Arch/CachyOS packages, plus fzf-tab, which turns Tab into a
+searchable menu:
+
+```sh
+git clone --depth 1 https://github.com/Aloxaf/fzf-tab ~/.oh-my-zsh/custom/plugins/fzf-tab
+```
+
 ### 2. Configs
 
 ```sh
